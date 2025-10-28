@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/BetweenWords/static/css/main.accbb76e.css",
+    "main.js": "/BetweenWords/static/js/main.6a04ad4a.js",
+    "static/js/453.f5a5c652.chunk.js": "/BetweenWords/static/js/453.f5a5c652.chunk.js",
+    "index.html": "/BetweenWords/index.html",
+    "main.accbb76e.css.map": "/BetweenWords/static/css/main.accbb76e.css.map",
+    "main.6a04ad4a.js.map": "/BetweenWords/static/js/main.6a04ad4a.js.map",
+    "453.f5a5c652.chunk.js.map": "/BetweenWords/static/js/453.f5a5c652.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.accbb76e.css",
+    "static/js/main.6a04ad4a.js"
+  ]
+}
