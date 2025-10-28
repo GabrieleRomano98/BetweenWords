@@ -2,6 +2,8 @@
 
 A fun and challenging word guessing game where players must find the secret word by guessing words that fall alphabetically between two given extremes.
 
+This app is published at [this link](https://gabrieleromano98.github.io/BetweenWords/) and the game can be played!
+
 ## 🎮 How to Play
 
 1. **Start the Game**: Click the "Start Game" button to begin
