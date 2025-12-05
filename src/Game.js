@@ -8,6 +8,8 @@ const extremes = {
   fr: { start: "abaisser", end: "zymotique" }
 };
 
+
+
 function Game(props) {
   const [input, setInput] = useState("");
   const [inputColor, setInputColor] = useState(["black"]);
@@ -17,16 +19,21 @@ function Game(props) {
   const [flipped, setFlipped] = useState([false, false]);
   const [rotated, setRotated] = useState([false, false]);
   const [shaking, setShaking] = useState([false, false]);
+  const [audioPlayed, setAudioPlayed] = useState(false);
+  const [wordCount, setWordCount] = useState(0);
 
   useEffect(() => {
-    setStart(extremes[props.language].start);
-    setEnd(extremes[props.language].end);
-    setInput("");
-    setInputColor(["black"]);
-    setFlipped([false, false]);
-    setRotated([false, false]);
-    props.setFound(false);
-    setShaking([false, false]);
+    setTimeout(() => {
+      setStart(extremes[props.language].start);
+      setEnd(extremes[props.language].end);
+      setInput("");
+      setInputColor(["black"]);
+      setFlipped([false, false]);
+      setRotated([false, false]);
+      props.setFound(false);
+      setShaking([false, false]);
+      setWordCount(0);
+    }, 400);
   }, [props.restartKey, props.language, props.result]);
   
   const inputStyle = {
@@ -102,8 +109,34 @@ function Game(props) {
     setInputColor([white, green]);
     props.setFound(true);
   }
+  const reproduceAudio = (word) => {
+    const lowerWord = word.toLowerCase();
+    let audioFile = null;
+    if (lowerWord.includes("sangennaro")) {
+      audioFile = `${process.env.PUBLIC_URL}/parenti-di-san-gennaro-2015_qdXVgSsL.mp3`;
+    } else if (lowerWord.includes("chinasong")) {
+      audioFile = `${process.env.PUBLIC_URL}/chinagrow.mp3`;
+    } else {
+      return false;
+    }
+    if (audioFile && !audioPlayed) {
+      const audio = new Audio(audioFile);
+      audio.play().catch(error => console.error('Error playing audio:', error));
+      setAudioPlayed(true);
+      audio.onended = () => {
+        setAudioPlayed(false);
+      };
+    }
+    setInput("");
+    return true;
+  }
+
   const handleSubmit = async () => {
     if(input === "") return;
+    if(reproduceAudio(input)) return;
+    
+    setWordCount(count => count + 1);
+    
     if(input === props.result.toLowerCase()) {
       return correctAnswer();
     }
@@ -134,6 +167,13 @@ function Game(props) {
     borderRadius: '10px'
   };
   
+  const counterStyle = {
+    textAlign: 'center',
+    fontSize: '24px',
+    margin: '10px 0',
+    color: 'white'
+  };
+  
   return <div style={props.style}>
     <Extreme shaking={shaking[0]} label={start} flipped={flipped[0]} rotated={rotated[0]}/>
     <div style={formStyle}>
@@ -141,6 +181,9 @@ function Game(props) {
       <button style={submitStyle} onClick={handleSubmit}  disabled={false}>{searching ? "⏳" : "➤"}</button>  
     </div>
     <Extreme shaking={shaking[1]} label={end} flipped={flipped[1]} rotated={rotated[1]}/>
+    <div style={counterStyle}>
+      Words tried: {wordCount}
+    </div>
     {props.found && (
       <div style={celebrationStyle}>
         <img 
